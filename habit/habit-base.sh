@@ -30,8 +30,9 @@ if test $BASEINSTALL ; then
     apt install gimp
     apt install jhead
     apt install mediainfo
-
-    
+    apt install xserver-xorg-input-synaptics # for auto-off touchpad while typing
+    apt install cmake
+    apt install manpages-dev
 fi
 
 if test $OPENAFS ; then
