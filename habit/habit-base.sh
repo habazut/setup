@@ -151,3 +151,22 @@ chmod +x /usr/lib/cups/filter/KMbeuEmpPS.pl
 systemctl start cups
 EOF
 fi
+
+if test $POWERSETUP; then
+cat > /usr/local/bin/power-change.sh <<'EOF'
+#!/bin/bash
+MSG=powersave
+STATUS=$(cat /sys/class/power_supply/AC/online)
+if [ "$STATUS" -eq 1 ]; then
+    MSG=performance
+fi
+echo $MSG | tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+EOF
+chmod +x /usr/local/bin/power-change.sh
+# This interacts with special file /sys/class/power_supply/AC/online
+cat > /etc/udev/rules.d/99-power-change.rules <<'EOF'
+SUBSYSTEM=="power_supply", KERNEL=="AC", ATTR{online}=="[01]", RUN+="/usr/local/bin\
+/power-change.sh"
+EOF
+udevadm control --reload-rules
+fi
