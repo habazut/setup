@@ -33,6 +33,7 @@ if test $BASEINSTALL ; then
     apt install xserver-xorg-input-synaptics # for auto-off touchpad while typing
     apt install cmake
     apt install manpages-dev
+    apt install xsct # new name screen temperature program
 fi
 
 if test $OPENAFS ; then
